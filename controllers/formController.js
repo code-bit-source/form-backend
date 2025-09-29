@@ -4,13 +4,13 @@ const ClientForm = require("../models/ClientForm");
 // @route   POST /api/form
 exports.submitForm = async (req, res) => {
   try {
-    const { name, email, phone, projectType, details } = req.body;
+    const { name, email, phone, projectType, details, budget } = req.body;
 
     if (!name || !email || !projectType) {
       return res.status(400).json({ error: "Please fill all required fields" });
     }
 
-    const form = new ClientForm({ name, email, phone, projectType, details });
+    const form = new ClientForm({ name, email, phone, projectType, details, budget });
     await form.save();
 
     res.status(201).json({ message: "Form submitted successfully", form });
